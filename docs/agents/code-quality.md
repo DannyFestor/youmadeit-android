@@ -42,7 +42,7 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 - **Scope:** the production and test sources of every variant (`detektMain`, `detektTest`). Build scripts are not analysed by detekt; ktlint formats them.
 - **No rule requires a comment:** the `UndocumentedPublic*` rules are off.
 - **Excluded:** the `generated/` folders.
-- **Comments:** `NoKDocOrBlockComment` (rule set `youmadeit`) reports every KDoc (`/** */`) and block (`/* */`) comment. A finding says to rename the code or extract a function so that its name says what the comment says. Do not suppress it: the reason behind a choice goes in the commit message, the PR or the spec.
+- **Comments:** `NoKDocOrBlockComment` (rule set `youmadeit`) reports every KDoc (`/** */`) and block (`/* */`) comment. A finding says to rename the code or extract a function so that its name says what the comment says. A test in `detekt-rules` loads `config/detekt/detekt.yml` and fails when the rule is not active there. Do not suppress it: the reason behind a choice goes in the commit message, the PR or the spec.
 - **Config:** `config/detekt/detekt.yml` holds the limits, the rules switched off and the activation of the custom rule. The versions are `detekt` and `composeRules` in `gradle/libs.versions.toml`. detekt 2 is still a pre-release: the Compose rules require it, and detekt 1.23 registers no type-resolution task for a project on the Android Gradle Plugin's built-in Kotlin.
 
 ### Rules switched off

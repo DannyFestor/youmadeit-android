@@ -5,6 +5,7 @@ plugins {
 dependencies {
     compileOnly(libs.detekt.api)
 
+    testImplementation(libs.detekt.core)
     testImplementation(libs.detekt.test)
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
@@ -14,4 +15,5 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    inputs.file(rootProject.file("config/detekt/detekt.yml"))
 }
