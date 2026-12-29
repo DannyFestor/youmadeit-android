@@ -75,8 +75,8 @@ A rule is switched off only when ktlint already covers it, it has shown a false 
 ## Android Lint
 
 - **Gate** (`make android-lint`, `scripts/android-lint.sh`): `./gradlew lint` on the `app` module.
-- **Strictness:** the `lint` block in `app/build.gradle.kts` sets `checkAllWarnings`, `warningsAsErrors` and `abortOnError`. There is no baseline file, and a finding is fixed in the code or the config, never recorded in a baseline.
-- **Output:** with `AI_AGENT` set, the gate prints the lint text report (each finding and the count) and drops Gradle's own framing; without it, `./gradlew lint` prints its normal output. The HTML and SARIF reports are in `app/build/reports/`.
+- **Strictness:** the `lint` block in `app/build.gradle.kts` sets `checkAllWarnings`, `warningsAsErrors` and `abortOnError`, and `explainIssues = false` so that the text report holds findings only. There is no baseline file, and a finding is fixed in the code or the config, never recorded in a baseline.
+- **Output:** with `AI_AGENT` set, the gate prints the lint text report (each finding and the count) and drops Gradle's own framing; without it, `./gradlew lint` prints its normal output. The script reads `app/build/reports/lint-results-*.txt`, and falls back to Gradle's own output when no report was written. The HTML, SARIF and XML reports are in the same folder.
 - **Time-dependent checks:** with every check on, a newer Gradle, plugin or library version fails the gate (`AndroidGradlePluginVersion`, `GradleDependency`, `NewerVersionAvailable`). Bump the version it names, in `gradle/wrapper/gradle-wrapper.properties` or `gradle/libs.versions.toml`.
 
 ## Compiler
