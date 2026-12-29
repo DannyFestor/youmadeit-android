@@ -1,0 +1,39 @@
+# A rule is switched off only when ktlint covers it, it has shown a false positive, or it requires a comment.
+
+comments:
+  UndocumentedPublicClass:
+    active: false # requires a comment
+  UndocumentedPublicFunction:
+    active: false # requires a comment
+  UndocumentedPublicProperty:
+    active: false # requires a comment
+
+complexity:
+  CyclomaticComplexMethod:
+    allowedComplexity: 10
+  NestedBlockDepth:
+    allowedDepth: 5
+
+naming:
+  ClassNaming:
+    active: false # ktlint covers it: standard:class-naming
+  EnumNaming:
+    active: false # ktlint covers it: standard:enum-entry-name-case
+  FunctionNaming:
+    active: false # ktlint covers it: standard:function-naming; also flagged @Composable PascalCase names
+  PackageNaming:
+    active: false # ktlint covers it: standard:package-name
+
+style:
+  MaxLineLength:
+    active: false # ktlint covers it: standard:max-line-length
+  ModifierOrder:
+    active: false # ktlint covers it: standard:modifier-order
+  NewLineAtEndOfFile:
+    active: false # ktlint covers it: standard:final-newline
+  TrailingWhitespace:
+    active: false # ktlint covers it: standard:no-trailing-spaces
+  UnusedImport:
+    active: false # ktlint covers it: standard:no-unused-imports, enabled in .editorconfig
+  WildcardImport:
+    active: false # ktlint covers it: standard:no-wildcard-imports
