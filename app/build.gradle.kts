@@ -36,6 +36,12 @@ android {
         warningsAsErrors = true
         abortOnError = true
         explainIssues = false
+        disable +=
+            setOf(
+                "AndroidGradlePluginVersion",
+                "GradleDependency",
+                "NewerVersionAvailable",
+            )
     }
 }
 

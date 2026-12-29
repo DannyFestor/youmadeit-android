@@ -25,7 +25,7 @@ lint: ## Run detekt with type resolution and the Compose rules, failing on any f
 
 .PHONY: android-lint
 android-lint: ## Run Android Lint with every check on, failing on any warning
-	@$(GATE) android-lint scripts/android-lint.sh
+	@$(GATE) android-lint scripts/android-lint.sh $(GRADLE)
 
 .PHONY: compile
 compile: ## Build the debug app and compile release, failing on any compiler warning

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Usage: scripts/android-lint.sh
+# Usage: scripts/android-lint.sh <gradle command...>
 set -uo pipefail
 
 if [ -z "${AI_AGENT:-}" ]; then
-    exec ./gradlew lint
+    exec "$@" lint
 fi
 
 rm -f app/build/reports/lint-results-*.txt
 
-if output=$(./gradlew lint 2>&1); then
+if output=$("$@" lint 2>&1); then
     exit 0
 else
     status=$?
