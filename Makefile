@@ -12,5 +12,5 @@ help: ## Show this help
 check: compile ## Run every quality gate
 
 .PHONY: compile
-compile: ## Compile every variant, failing on any compiler warning
-	@$(GATE) compiler $(GRADLE) compileDebugKotlin compileReleaseKotlin
+compile: ## Build the debug app and compile release, failing on any compiler warning
+	@$(GATE) compiler $(GRADLE) assembleDebug compileReleaseKotlin

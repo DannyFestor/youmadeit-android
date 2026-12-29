@@ -6,7 +6,7 @@ The checkable standard for the Android client, from the Code quality gates map (
 
 `make check` runs every gate, and every ticket lands with it green. CI runs the same command on every pull request that isn't a draft (`.github/workflows/ci.yml`); a draft starts no run, and marking it ready for review starts one.
 
-- **Compiler** (`make compile`): `compileDebugKotlin` and `compileReleaseKotlin`, with every warning an error.
+- **Compiler** (`make compile`): `assembleDebug` and `compileReleaseKotlin`, with every warning an error. Assembling, and not only compiling, also fails on a `compileSdk` that is too old for a library.
 
 With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for a failing gate, its findings. Without it, a gate prints the full output of its tool.
 
