@@ -6,6 +6,7 @@ The checkable standard for the Android client, from the Code quality gates map (
 
 `make check` runs every gate, and every ticket lands with it green. CI runs the same command on every pull request that isn't a draft (`.github/workflows/ci.yml`); a draft starts no run, and marking it ready for review starts one.
 
+- **Formatting** (`make format-check`): Spotless runs ktlint in check mode and fails on any unformatted file.
 - **Compiler** (`make compile`): `assembleDebug` and `compileReleaseKotlin`, with every warning an error. Assembling, and not only compiling, also fails on a `compileSdk` that is too old for a library.
 
 With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for a failing gate, its findings. Without it, a gate prints the full output of its tool.
@@ -14,7 +15,15 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 
 | Concern | Tool |
 | --- | --- |
+| Formatting | ktlint, run through Spotless. The only formatter: no ktfmt, no detekt formatting rule set |
 | Compiling, compiler warnings | Kotlin compiler (Kotlin Gradle plugin, built into the Android Gradle Plugin) |
+
+## Formatting
+
+- `make format` applies formatting (`./gradlew spotlessApply`); fix formatting with it, never by hand.
+- The style is set in `.editorconfig`: `ktlint_official` with experimental rules on and a maximum line length of 100. Spotless, the ktlint CLI and the ktlint plugin in Android Studio all read it. The ktlint version is `ktlint` in `gradle/libs.versions.toml`.
+- Covered: every `.kt` file and every `*.gradle.kts` build script.
+- Excluded: `build/` folders and any `generated/` folder, which is where the client generated from the contract goes, so that generated code keeps what the generator emits.
 
 ## Compiler
 
