@@ -4,3 +4,8 @@ CLAUDE.local.md
 .DS_Store
 .idea
 .vscode
+.gradle/
+build/
+.kotlin/
+local.properties
+*.iml
