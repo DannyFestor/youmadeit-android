@@ -19,17 +19,20 @@ esac
 [ -f "${file}" ] || exit 0
 
 version="$(sed -n 's/^ktlint = "\(.*\)"/\1/p' "${repo}/gradle/libs.versions.toml")"
-[ -n "${version}" ]
+expected_sha256="$(sed -n 's/^ktlintCliSha256 = "\(.*\)"/\1/p' "${repo}/gradle/libs.versions.toml")"
+[ -n "${version}" ] && [ -n "${expected_sha256}" ]
 jar="${repo}/.gradle/ktlint/ktlint-cli-${version}-all.jar"
 
 download_ktlint() {
     local url="https://repo1.maven.org/maven2/com/pinterest/ktlint/ktlint-cli/${version}/ktlint-cli-${version}-all.jar"
-    local expected partial
-    expected="$(curl --fail --silent --show-error --location "${url}.sha256")"
+    local partial
     mkdir -p "$(dirname "${jar}")"
     partial="$(mktemp "${jar}.XXXXXX")"
-    curl --fail --silent --show-error --location --output "${partial}" "${url}"
-    printf '%s  %s\n' "${expected}" "${partial}" | shasum -a 256 --check --status
+    if ! curl --fail --silent --show-error --location --output "${partial}" "${url}" ||
+        ! printf '%s  %s\n' "${expected_sha256}" "${partial}" | shasum -a 256 --check --status; then
+        rm -f "${partial}"
+        return 1
+    fi
     mv "${partial}" "${jar}"
 }
 
