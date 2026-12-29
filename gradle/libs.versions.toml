@@ -4,6 +4,7 @@ kotlin = "2.5.0"
 composeBom = "2026.12.00"
 activityCompose = "1.13.1"
 ktlint = "1.8.0"
+ktlintCliSha256 = "369ad2b789f95a011f807e1fcb690ccef80bd7cd014fd139e73ae82dcc0baeab"
 spotless = "8.12.0"
 
 [libraries]
