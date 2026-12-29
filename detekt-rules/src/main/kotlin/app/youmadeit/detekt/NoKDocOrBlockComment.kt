@@ -18,13 +18,13 @@ class NoKDocOrBlockComment(
         super.visitElement(element)
         if (element is PsiComment) {
             when (element.tokenType) {
-                KtTokens.DOC_COMMENT -> report(element, "A KDoc comment")
-                KtTokens.BLOCK_COMMENT -> report(element, "A block comment")
+                KtTokens.DOC_COMMENT -> reportComment(element, "A KDoc comment")
+                KtTokens.BLOCK_COMMENT -> reportComment(element, "A block comment")
             }
         }
     }
 
-    private fun report(
+    private fun reportComment(
         comment: PsiComment,
         kind: String,
     ) {

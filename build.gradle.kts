@@ -44,6 +44,7 @@ subprojects {
 
     dependencies {
         add("detektPlugins", rootProject.libs.compose.rules.detekt)
+        add("detektPlugins", project(":detekt-rules"))
     }
 
     tasks.withType<Detekt>().configureEach {

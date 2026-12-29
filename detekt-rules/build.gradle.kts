@@ -4,7 +4,6 @@ plugins {
 
 dependencies {
     compileOnly(libs.detekt.api)
-    detektPlugins(project(":detekt-rules"))
 
     testImplementation(libs.detekt.test)
     testImplementation(platform(libs.junit.bom))

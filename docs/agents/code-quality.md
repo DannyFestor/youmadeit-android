@@ -42,7 +42,7 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 - **Scope:** the production and test sources of every variant (`detektMain`, `detektTest`). Build scripts are not analysed by detekt; ktlint formats them.
 - **No rule requires a comment:** the `UndocumentedPublic*` rules are off.
 - **Excluded:** the `generated/` folders.
-- **Comments:** `NoKDocOrBlockComment` (rule set `youmadeit`) reports every KDoc (`/** */`) and block (`/* */`) comment. Line comments (`//`) are not its concern. A finding says to rename the code or extract a function so that its name says what the comment says. Do not suppress it: the reason behind a choice goes in the commit message, the PR or the spec.
+- **Comments:** `NoKDocOrBlockComment` (rule set `youmadeit`) reports every KDoc (`/** */`) and block (`/* */`) comment. A finding says to rename the code or extract a function so that its name says what the comment says. Do not suppress it: the reason behind a choice goes in the commit message, the PR or the spec.
 - **Config:** `config/detekt/detekt.yml` holds the limits, the rules switched off and the activation of the custom rule. The versions are `detekt` and `composeRules` in `gradle/libs.versions.toml`. detekt 2 is still a pre-release: the Compose rules require it, and detekt 1.23 registers no type-resolution task for a project on the Android Gradle Plugin's built-in Kotlin.
 
 ### Rules switched off
@@ -79,8 +79,8 @@ The root `build.gradle.kts` sets, for every Kotlin compilation in every module:
 
 ## Build setup
 
-- One `app` module, Jetpack Compose only: no XML layouts.
-- `detekt-rules`: a JVM module with the custom detekt rules, loaded as a `detektPlugins` dependency by every module, itself included. A rule set's bundled `config.yml` is not read at run time, so each rule is activated in `config/detekt/detekt.yml`.
+- One Android module, `app`, Jetpack Compose only: no XML layouts. The only other module is the JVM module `detekt-rules`.
+- `detekt-rules`: a JVM module with the custom detekt rules, loaded as a `detektPlugins` dependency by the root build for every module, itself included. A rule set's bundled `config.yml` is not read at run time, so each rule is activated in `config/detekt/detekt.yml`.
 - Every plugin and library version is in `gradle/libs.versions.toml`.
 - Modules are configured from the root build. No convention plugins until a second Android module exists.
 - The JDK is pinned in `.mise.toml`, and the Makefile runs Gradle through `mise exec`, so a `JAVA_HOME` exported by the shell cannot replace the pinned JDK.
