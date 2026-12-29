@@ -8,7 +8,8 @@ The checkable standard for the Android client, from the Code quality gates map (
 
 - **Formatting** (`make format-check`): Spotless runs ktlint in check mode and fails on any unformatted file.
 - **detekt** (`make lint`): every rule on, with type resolution and the Compose rules; any finding fails.
-- **Compiler** (`make compile`): `assembleDebug` and `compileReleaseKotlin`, with every warning an error. Assembling, and not only compiling, also fails on a `compileSdk` that is too old for a library.
+- **Compiler** (`make compile`): `assembleDebug` and `compileReleaseKotlin`, with every warning an error. Assembling, and not only compiling, also fails on a `compileSdk` that is too old for a library. It also compiles the `detekt-rules` module.
+- **Tests** (`make test`): `./gradlew test` runs every module's unit tests, among them the tests of the custom comment rule.
 
 With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for a failing gate, its findings. Without it, a gate prints the full output of its tool.
 
@@ -18,6 +19,7 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 | --- | --- |
 | Formatting | ktlint, run through Spotless. The only formatter |
 | Code smells, complexity, Compose mistakes | detekt, with the Compose rules as a detekt plugin |
+| Comments | `NoKDocOrBlockComment`, a custom detekt rule in the `detekt-rules` module |
 | Compiling, compiler warnings | Kotlin compiler (Kotlin Gradle plugin, built into the Android Gradle Plugin) |
 
 ## Formatting
@@ -40,7 +42,8 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 - **Scope:** the production and test sources of every variant (`detektMain`, `detektTest`). Build scripts are not analysed by detekt; ktlint formats them.
 - **No rule requires a comment:** the `UndocumentedPublic*` rules are off.
 - **Excluded:** the `generated/` folders.
-- **Config:** `config/detekt/detekt.yml` holds only the limits and the rules switched off. The versions are `detekt` and `composeRules` in `gradle/libs.versions.toml`. detekt 2 is still a pre-release: the Compose rules require it, and detekt 1.23 registers no type-resolution task for a project on the Android Gradle Plugin's built-in Kotlin.
+- **Comments:** `NoKDocOrBlockComment` (rule set `youmadeit`) reports every KDoc (`/** */`) and block (`/* */`) comment. Line comments (`//`) are not its concern. A finding says to rename the code or extract a function so that its name says what the comment says. Do not suppress it: the reason behind a choice goes in the commit message, the PR or the spec.
+- **Config:** `config/detekt/detekt.yml` holds the limits, the rules switched off and the activation of the custom rule. The versions are `detekt` and `composeRules` in `gradle/libs.versions.toml`. detekt 2 is still a pre-release: the Compose rules require it, and detekt 1.23 registers no type-resolution task for a project on the Android Gradle Plugin's built-in Kotlin.
 
 ### Rules switched off
 
@@ -53,12 +56,15 @@ A rule is switched off only when ktlint already covers it, it has shown a false 
 | `EnumNaming` | ktlint: `standard:enum-entry-name-case` |
 | `FunctionNaming` | ktlint: `standard:function-naming`; it also flagged `@Composable` PascalCase names |
 | `PackageNaming` | ktlint: `standard:package-name` |
+| `MultilineRawStringIndentation` | ktlint: `standard:string-template-indent`, which asks for a different indent |
 | `MaxLineLength` | ktlint: `standard:max-line-length` |
 | `ModifierOrder` | ktlint: `standard:modifier-order` |
 | `NewLineAtEndOfFile` | ktlint: `standard:final-newline` |
 | `TrailingWhitespace` | ktlint: `standard:no-trailing-spaces` |
 | `UnusedImport` | ktlint: `standard:no-unused-imports` |
 | `WildcardImport` | ktlint: `standard:no-wildcard-imports` |
+
+`FunctionNameMaxLength` is off only for `test` and `androidTest` sources, where a test name is a sentence in backticks.
 
 ### Suppressions
 
@@ -74,6 +80,7 @@ The root `build.gradle.kts` sets, for every Kotlin compilation in every module:
 ## Build setup
 
 - One `app` module, Jetpack Compose only: no XML layouts.
+- `detekt-rules`: a JVM module with the custom detekt rules, loaded as a `detektPlugins` dependency by every module, itself included. A rule set's bundled `config.yml` is not read at run time, so each rule is activated in `config/detekt/detekt.yml`.
 - Every plugin and library version is in `gradle/libs.versions.toml`.
 - Modules are configured from the root build. No convention plugins until a second Android module exists.
 - The JDK is pinned in `.mise.toml`, and the Makefile runs Gradle through `mise exec`, so a `JAVA_HOME` exported by the shell cannot replace the pinned JDK.

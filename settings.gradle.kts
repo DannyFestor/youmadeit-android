@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 rootProject.name = "youmadeit-android"
 
 include(":app")
+include(":detekt-rules")
