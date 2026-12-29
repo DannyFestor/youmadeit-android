@@ -1,11 +1,6 @@
 GRADLE := ./gradlew
 GATE := scripts/gate.sh
 
-# An agent reads the gate output, so Gradle prints only what failed.
-ifdef AI_AGENT
-GRADLE_FLAGS := --quiet --console=plain
-endif
-
 .DEFAULT_GOAL := help
 
 .PHONY: help
@@ -18,4 +13,4 @@ check: compile ## Run every quality gate
 
 .PHONY: compile
 compile: ## Compile every variant, failing on any compiler warning
-	@$(GATE) compiler $(GRADLE) $(GRADLE_FLAGS) compileDebugKotlin compileReleaseKotlin
+	@$(GATE) compiler $(GRADLE) compileDebugKotlin compileReleaseKotlin

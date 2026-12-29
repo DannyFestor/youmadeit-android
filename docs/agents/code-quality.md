@@ -20,7 +20,7 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 
 The root `build.gradle.kts` sets, for every Kotlin compilation in every module:
 
-- `allWarningsAsErrors = true`: a warning fails the build (rubric point 8).
+- `allWarningsAsErrors = true`: a warning fails the build.
 - `extraWarnings = true`: the compiler's opt-in extra checks, such as redundant modifiers and unused code. The option is listed for the pinned Kotlin version in the [Kotlin Gradle compiler options](https://kotlinlang.org/docs/gradle-compiler-options.html).
 
 ## Build setup
