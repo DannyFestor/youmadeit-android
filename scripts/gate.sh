@@ -9,8 +9,8 @@ drop_gradle_boilerplate() {
     grep -Eiv '^> Task |^\* Try:$|^> Run with --|^> Get more help|^BUILD FAILED|actionable task|configuration cache|^\[Incubating\]|^=+$'
 }
 
-drop_repeated_lines() {
-    awk '!seen[$0]++ || /^$/'
+drop_repeated_compiler_findings() {
+    awk '!/^e: / || !seen[$0]++'
 }
 
 if [ -z "${AI_AGENT:-}" ]; then
@@ -22,7 +22,7 @@ if output=$("$@" 2>&1); then
     echo "${name}: passed"
 else
     status=$?
-    printf '%s\n' "${output}" | drop_gradle_boilerplate | drop_repeated_lines
+    printf '%s\n' "${output}" | drop_gradle_boilerplate | drop_repeated_compiler_findings
     echo "${name}: FAILED"
     exit "${status}"
 fi
