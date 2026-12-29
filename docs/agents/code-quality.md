@@ -28,4 +28,4 @@ The root `build.gradle.kts` sets, for every Kotlin compilation in every module:
 - One `app` module, Jetpack Compose only: no XML layouts.
 - Every plugin and library version is in `gradle/libs.versions.toml`.
 - Modules are configured from the root build. No convention plugins until a second Android module exists.
-- The JDK is pinned in `.mise.toml`.
+- The JDK is pinned in `.mise.toml`, and the Makefile runs Gradle through `mise exec`, so a `JAVA_HOME` exported by the shell cannot replace the pinned JDK.

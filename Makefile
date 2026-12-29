@@ -1,4 +1,4 @@
-GRADLE := ./gradlew
+GRADLE := mise exec -- ./gradlew
 GATE := scripts/gate.sh
 
 .DEFAULT_GOAL := help
