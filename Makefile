@@ -13,7 +13,7 @@ format: ## Format every Kotlin and Gradle Kotlin DSL file
 	$(GRADLE) spotlessApply
 
 .PHONY: check
-check: format-check lint compile ## Run every quality gate
+check: format-check lint compile test ## Run every quality gate
 
 .PHONY: format-check
 format-check: ## Fail on any unformatted Kotlin or Gradle Kotlin DSL file
@@ -25,4 +25,8 @@ lint: ## Run detekt with type resolution and the Compose rules, failing on any f
 
 .PHONY: compile
 compile: ## Build the debug app and compile release, failing on any compiler warning
-	@$(GATE) compiler $(GRADLE) assembleDebug compileReleaseKotlin
+	@$(GATE) compiler $(GRADLE) assembleDebug compileReleaseKotlin :detekt-rules:compileKotlin
+
+.PHONY: test
+test: ## Run the unit tests
+	@$(GATE) tests $(GRADLE) test

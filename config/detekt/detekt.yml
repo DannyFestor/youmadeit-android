@@ -15,6 +15,8 @@ complexity:
     allowedDepth: 5
 
 naming:
+  FunctionNameMaxLength:
+    excludes: ['**/test/**', '**/androidTest/**'] # test names are sentences in backticks, so every one is a false positive
   ClassNaming:
     active: false # ktlint covers it: standard:class-naming
   EnumNaming:
@@ -23,6 +25,10 @@ naming:
     active: false # ktlint covers it: standard:function-naming; also flagged @Composable PascalCase names
   PackageNaming:
     active: false # ktlint covers it: standard:package-name
+
+standard-library:
+  MultilineRawStringIndentation:
+    active: false # ktlint covers it: standard:string-template-indent, and asks for a different indent
 
 style:
   MaxLineLength:
@@ -37,3 +43,7 @@ style:
     active: false # ktlint covers it: standard:no-unused-imports, enabled in .editorconfig
   WildcardImport:
     active: false # ktlint covers it: standard:no-wildcard-imports
+
+youmadeit:
+  NoKDocOrBlockComment:
+    active: true
