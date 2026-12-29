@@ -1,0 +1,40 @@
+# allRules is on (build.gradle.kts). A rule is switched off here only when ktlint already covers it
+# or it has shown a false positive, with the reason on the line.
+
+comments:
+  UndocumentedPublicClass:
+    active: false # no rule requires a comment
+  UndocumentedPublicFunction:
+    active: false # no rule requires a comment
+  UndocumentedPublicProperty:
+    active: false # no rule requires a comment
+
+complexity:
+  CyclomaticComplexMethod:
+    allowedComplexity: 10
+  NestedBlockDepth:
+    allowedDepth: 5
+
+naming:
+  ClassNaming:
+    active: false # ktlint covers it: standard:class-naming
+  EnumNaming:
+    active: false # ktlint covers it: standard:enum-entry-name-case
+  FunctionNaming:
+    active: false # ktlint covers it: standard:function-naming; also flagged @Composable PascalCase names
+  PackageNaming:
+    active: false # ktlint covers it: standard:package-name
+
+style:
+  MaxLineLength:
+    active: false # ktlint covers it: standard:max-line-length
+  ModifierOrder:
+    active: false # ktlint covers it: standard:modifier-order
+  NewLineAtEndOfFile:
+    active: false # ktlint covers it: standard:final-newline
+  TrailingWhitespace:
+    active: false # ktlint covers it: standard:no-trailing-spaces
+  UnusedImport:
+    active: false # ktlint covers it: standard:no-unused-imports
+  WildcardImport:
+    active: false # ktlint covers it: standard:no-wildcard-imports

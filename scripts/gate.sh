@@ -6,7 +6,7 @@ name="$1"
 shift
 
 drop_gradle_boilerplate() {
-    grep -Eiv '^> Task |^\* Try:$|^> Run with --|^> Get more help|^BUILD FAILED|actionable task|configuration cache|^\[Incubating\]|^=+$'
+    grep -Eiv '^> Task |^\* Try:$|^> Run with --|^> Get more help|^BUILD FAILED|actionable task|configuration cache|^\[Incubating\]|^Successfully generated |^=+$'
 }
 
 drop_repeated_compiler_findings() {
