@@ -29,20 +29,22 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 - Format-on-edit: the `PostToolUse` hook in `.claude/settings.json` runs `.claude/hooks/format-kotlin.sh` after an edit or write. It formats only the `.kt` or `.kts` file just edited, with the ktlint CLI at the version in `gradle/libs.versions.toml` and the repo's `.editorconfig`, and never starts Gradle. It skips files under a `build/` or `generated/` folder (it formats every `.kts`, where Spotless checks only `*.gradle.kts`). Findings ktlint can't fix, and a failure to fetch the CLI, come back to the agent as the hook's error. The first run downloads the CLI jar into `.gradle/ktlint/` and checks it against the SHA-256 pinned in the repo (`ktlintCliSha256` in `gradle/libs.versions.toml`, next to `ktlint`). Bumping `ktlint` means bumping the hash too, taken from the `.sha256` file Maven Central publishes next to the jar; the hook fails on a mismatch.
 - `.editorconfig` is a configuration input of the root build, so editing it reruns the gate with the new settings.
 - `ktlint_function_naming_ignore_when_annotated_with = Composable` lets `@Composable` functions use PascalCase names.
+- `ktlint_standard_no-unused-imports = enabled` turns on the unused-imports rule, which ktlint 1.8.0 leaves off by default.
 
 ## detekt
 
 - **Gate** (`make lint`, `./gradlew detektMain`): detekt runs after the formatting check, once per build variant, with type resolution: the classpath of each variant's compiled classes. The plain `detekt` task has no type resolution and is not part of the gate.
 - **Every rule on, zero tolerance:** `allRules = true` on top of detekt's defaults, `failOnSeverity = Info` so that any finding fails the gate, and no baseline file. A finding is fixed in the code.
 - **Compose rules:** `io.nlopez.compose.rules:detekt` loads as a detekt plugin (`detektPlugins`), and only there: never as a ktlint rule set, so a finding is never reported twice. With `allRules` its opt-in rules are on too.
-- **Limits:** a function's cyclomatic complexity is at most 10 (`allowedComplexity`) and its nesting depth at most 5 (`allowedDepth`).
+- **Limits:** a function's cyclomatic complexity is at most 10 (`allowedComplexity`) and its nesting depth at most 5 (`allowedDepth`), as in the app's `mago.toml`.
+- **Scope:** the production and test sources of every variant (`detektMain`, `detektTest`). Build scripts are not analysed by detekt; ktlint formats them.
 - **No rule requires a comment:** the `UndocumentedPublic*` rules are off.
 - **Excluded:** the `generated/` folders.
 - **Config:** `config/detekt/detekt.yml` holds only the limits and the rules switched off. The versions are `detekt` and `composeRules` in `gradle/libs.versions.toml`. detekt 2 is still a pre-release: the Compose rules require it, and detekt 1.23 registers no type-resolution task for a project on the Android Gradle Plugin's built-in Kotlin.
 
 ### Rules switched off
 
-A rule is switched off only when ktlint already covers it or it has shown a false positive, with the reason beside it in `config/detekt/detekt.yml`.
+A rule is switched off only when ktlint already covers it, it has shown a false positive, or it requires a comment, with the reason beside it in `config/detekt/detekt.yml`.
 
 | Rule | Reason |
 | --- | --- |

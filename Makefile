@@ -21,7 +21,7 @@ format-check: ## Fail on any unformatted Kotlin or Gradle Kotlin DSL file
 
 .PHONY: lint
 lint: ## Run detekt with type resolution and the Compose rules, failing on any finding
-	@$(GATE) detekt $(GRADLE) detektMain
+	@$(GATE) detekt $(GRADLE) detektMain detektTest
 
 .PHONY: compile
 compile: ## Build the debug app and compile release, failing on any compiler warning

@@ -1,13 +1,12 @@
-# allRules is on (build.gradle.kts). A rule is switched off here only when ktlint already covers it
-# or it has shown a false positive, with the reason on the line.
+# A rule is switched off only when ktlint covers it, it has shown a false positive, or it requires a comment.
 
 comments:
   UndocumentedPublicClass:
-    active: false # no rule requires a comment
+    active: false # requires a comment
   UndocumentedPublicFunction:
-    active: false # no rule requires a comment
+    active: false # requires a comment
   UndocumentedPublicProperty:
-    active: false # no rule requires a comment
+    active: false # requires a comment
 
 complexity:
   CyclomaticComplexMethod:
@@ -35,6 +34,6 @@ style:
   TrailingWhitespace:
     active: false # ktlint covers it: standard:no-trailing-spaces
   UnusedImport:
-    active: false # ktlint covers it: standard:no-unused-imports
+    active: false # ktlint covers it: standard:no-unused-imports, enabled in .editorconfig
   WildcardImport:
     active: false # ktlint covers it: standard:no-wildcard-imports
