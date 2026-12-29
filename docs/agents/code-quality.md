@@ -15,7 +15,7 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 
 | Concern | Tool |
 | --- | --- |
-| Formatting | ktlint, run through Spotless. The only formatter: no ktfmt, no detekt formatting rule set |
+| Formatting | ktlint, run through Spotless. The only formatter |
 | Compiling, compiler warnings | Kotlin compiler (Kotlin Gradle plugin, built into the Android Gradle Plugin) |
 
 ## Formatting
@@ -23,7 +23,8 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 - `make format` applies formatting (`./gradlew spotlessApply`); fix formatting with it, never by hand.
 - The style is set in `.editorconfig`: `ktlint_official` with experimental rules on and a maximum line length of 100. Spotless, the ktlint CLI and the ktlint plugin in Android Studio all read it. The ktlint version is `ktlint` in `gradle/libs.versions.toml`.
 - Covered: every `.kt` file and every `*.gradle.kts` build script.
-- Excluded: `build/` folders and any `generated/` folder, which is where the client generated from the contract goes, so that generated code keeps what the generator emits.
+- Excluded: `build/` folders, and the `.kt` files under any `generated/` folder, which is where the client generated from the contract goes, so that generated code keeps what the generator emits.
+- A running Gradle daemon keeps the `.editorconfig` it first read: after editing it, run `./gradlew --stop`.
 
 ## Compiler
 
