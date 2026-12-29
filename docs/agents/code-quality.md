@@ -8,6 +8,7 @@ The checkable standard for the Android client, from the Code quality gates map (
 
 - **Formatting** (`make format-check`): Spotless runs ktlint in check mode and fails on any unformatted file.
 - **detekt** (`make lint`): every rule on, with type resolution and the Compose rules; any finding fails.
+- **Android Lint** (`make android-lint`): every Android Lint check, any finding fails, no baseline.
 - **Compiler** (`make compile`): `assembleDebug` and `compileReleaseKotlin`, with every warning an error. Assembling, and not only compiling, also fails on a `compileSdk` that is too old for a library. It also compiles the `detekt-rules` module.
 - **Tests** (`make test`): `./gradlew test` runs every module's unit tests, among them the tests of the custom comment rule.
 
@@ -20,6 +21,7 @@ With `AI_AGENT` set, `scripts/gate.sh` prints one summary line per gate and, for
 | Formatting | ktlint, run through Spotless. The only formatter |
 | Code smells, complexity, Compose mistakes | detekt, with the Compose rules as a detekt plugin |
 | Comments | `NoKDocOrBlockComment`, a custom detekt rule in the `detekt-rules` module |
+| Android platform problems: manifest, resources, icons, API levels, newer tool versions | Android Lint |
 | Compiling, compiler warnings | Kotlin compiler (Kotlin Gradle plugin, built into the Android Gradle Plugin) |
 
 ## Formatting
@@ -69,6 +71,13 @@ A rule is switched off only when ktlint already covers it, it has shown a false 
 ### Suppressions
 
 `@Suppress` names exactly one rule, at the narrowest scope, with a reason on the line directly above it. A rule that keeps getting suppressed is switched off in `config/detekt/detekt.yml` instead, with its reason.
+
+## Android Lint
+
+- **Gate** (`make android-lint`, `scripts/android-lint.sh`): the Gradle `lint` task on the `app` module, run with the Makefile's Gradle command.
+- **Strictness:** the `lint` block in `app/build.gradle.kts` sets `checkAllWarnings`, `warningsAsErrors` and `abortOnError`, and `explainIssues = false` so that the text report holds findings only. There is no baseline file, and a finding is fixed in the code or the config, never recorded in a baseline.
+- **Output:** with `AI_AGENT` set, the gate prints the lint text report (each finding and the count) and drops Gradle's own framing; without it, Gradle prints its normal output. The script reads `app/build/reports/lint-results-*.txt`, and falls back to Gradle's own output when no report was written. The HTML, SARIF and XML reports are in the same folder.
+- **Checks switched off:** `AndroidGradlePluginVersion`, `GradleDependency` and `NewerVersionAvailable`, in `disable` of the `lint` block. Each one fails when a newer Gradle, plugin or library version exists, so the gate would go red on an unrelated pull request the day a version ships. Version bumps are their own changes, not a gate.
 
 ## Compiler
 

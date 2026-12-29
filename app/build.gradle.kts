@@ -30,6 +30,19 @@ android {
     buildFeatures {
         compose = true
     }
+
+    lint {
+        checkAllWarnings = true
+        warningsAsErrors = true
+        abortOnError = true
+        explainIssues = false
+        disable +=
+            setOf(
+                "AndroidGradlePluginVersion",
+                "GradleDependency",
+                "NewerVersionAvailable",
+            )
+    }
 }
 
 dependencies {
